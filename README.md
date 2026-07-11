@@ -45,6 +45,9 @@ but the mapping may need to be adapted for other use cases.
 
 ## Usage
 
+Please, backup your CalDAV fully before using this tool.
+If existing UIDs conflict with IDs from Todoist, the item will be overwritten.
+
 Set the following environment variables (you may persist them in an `.env` file, which will be loaded automatically):
 
 ```bash
