@@ -68,9 +68,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             args.caldav_password.as_deref(),
         )
         .await?;
-        for t in tasks {
+        let length = tasks.len();
+        for (index, t) in tasks.into_iter().enumerate() {
             let t: Todo = t.try_into()?;
             caldav.add_task(t).await?;
+            println!("{}/{}", index, length);
         }
     }
 
