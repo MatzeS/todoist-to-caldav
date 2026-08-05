@@ -61,7 +61,7 @@ impl TryFrom<TodoistTask> for Todo {
         result.created(added_at.into());
 
         if let Some(parent_id) = parent_id {
-            result.add_property("REALTED-TO", parent_id.as_str());
+            result.add_property("RELATED-TO:", parent_id.as_str());
         }
 
         if let Some(due) = due {
