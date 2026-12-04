@@ -1,3 +1,8 @@
+TODO: do not create description entry if description is empty
+
+Deviation from standard: no folding is performed
+
+
 # todoist-to-caldav
 
 This is a simple CLI tool to migrate tasks from Todoist to CalDAV.

@@ -1,6 +1,6 @@
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use icalendar::Todo;
+use icalendar::{Component, Todo};
 use std::path::PathBuf;
 use todoist_to_caldav::{caldav::CalDav, todoist::Todoist};
 
@@ -58,8 +58,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Store tasks
     if let Command::Pull { ref output } = args.command {
-        let writer = std::fs::File::create(output)?;
-        serde_json::to_writer(writer, &tasks)?;
+        // let writer = std::fs::File::create(output)?;
+        // serde_json::to_writer(writer, &tasks)?;
     } else {
         let mut caldav = CalDav::new(
             args.caldav_base_url.as_str(),
@@ -70,7 +70,23 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .await?;
         let length = tasks.len();
         for (index, t) in tasks.into_iter().enumerate() {
-            let t: Todo = t.try_into()?;
+            // 63r74xXqq6PqFhp3.ics
+            let Some(ref due) = t.due else {
+                continue;
+            };
+
+            if !due.is_recurring {
+                continue;
+            }
+            if t.content != "Kleinigkeiten abarbeiten" {
+                continue;
+            }
+
+            println!("{}", t.content);
+
+            let mut t: Todo = t.try_into()?;
+            let uid = format!("{}-rec-fix2", t.get_uid().unwrap());
+            t.uid(&uid);
             caldav.add_task(t).await?;
             println!("{}/{}", index, length);
         }
