@@ -3,6 +3,10 @@ name = "todoist-to-caldav"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "todoist-to-caldav"
+path = "src/bin/main.rs"
+
 [dependencies]
 anyhow = "1.0.103"
 bytes = "1.12.1"

@@ -43,6 +43,16 @@ The resulting string is stored as `VTODO:CATEGORIES`.
 This implementation is suitable when migrating to [cfait](https://codeberg.org/trougnouf/cfait),
 but the mapping may need to be adapted for other use cases.
 
+## Installation
+> [!NOTE]
+> Rust and Cargo must be installed.
+
+From the repo root, run 
+```bash
+cargo build --release
+cargo install --path .
+```
+
 ## Usage
 
 Set the following environment variables (you may persist them in an `.env` file, which will be loaded automatically):
