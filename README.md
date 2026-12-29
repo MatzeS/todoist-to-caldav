@@ -50,6 +50,7 @@ but the mapping may need to be adapted for other use cases.
 From the repo root, run 
 ```bash
 cargo build --release
+cargo install --path .
 ```
 
 ## Usage
